@@ -1,1 +1,39 @@
-﻿
+﻿@ASP26113001_HostAddress = https://localhost:7092
+
+GET {{ASP26113001_HostAddress}}/api/drivers
+
+###
+
+@id=1
+GET {{ASP26113001_HostAddress}}/api/Drivers/{{id}}
+
+###
+
+POST {{ASP26113001_HostAddress}}/api/drivers
+Content-Type: application/json
+{
+  "name": "Juhász Zoltán",
+  "lastTeam": "Mercedes",
+  "age": 54,
+  "worldChampionshipTitles": 7
+}
+
+###
+
+@id=13
+PUT {{ASP26113001_HostAddress}}/api/drivers/{{id}}
+Content-Type: application/json
+{
+  "id": 13,
+  "name": "Juhász Zoltán Máté",
+  "lastTeam": "Lada",
+  "age": 36,
+  "worldChampionshipTitles": 0
+}
+
+###
+
+@id=13
+DELETE {{ASP26113001_HostAddress}}/api/Drivers/{{id}}
+
+###

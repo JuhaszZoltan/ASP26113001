@@ -13,23 +13,21 @@ public class DriversController(ApplicationDbContext context) : ControllerBase
 
     // GET: api/driver
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Driver>>> GetDriver()
-    {
-        return await _context.Drivers.ToListAsync();
-    }
+    public async Task<ActionResult<IEnumerable<DriverDTO>>> GetDrivers() => 
+        await _context.Drivers.Select(d => DriverToDTO(d)).ToListAsync();
 
     // GET: api/driver/{id}
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<Driver>> GetDriver(int id)
+    public async Task<ActionResult<DriverDTO>> ReadDriver(int id)
     {
         var driver = await _context.Drivers.FindAsync(id);
         if (driver is null) return NotFound();
-        return driver;
+        return DriverToDTO(driver);
     }
 
     // PUT: api/driver/{id}
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> PutDriver(int id, Driver driver)
+    public async Task<IActionResult> UpdateDriver(int id, Driver driver)
     {
         if (id != driver.Id) return BadRequest();
 
@@ -50,12 +48,12 @@ public class DriversController(ApplicationDbContext context) : ControllerBase
 
     // POST: api/driver
     [HttpPost]
-    public async Task<ActionResult<Driver>> PostDriver(Driver driver)
+    public async Task<ActionResult<Driver>> CreateDriver(Driver driver)
     {
         _context.Drivers.Add(driver);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetDriver", new { id = driver.Id }, driver);
+        return CreatedAtAction(nameof(ReadDriver), new { id = driver.Id }, driver);
     }
 
     // DELETE: api/driver/{id}
@@ -71,8 +69,14 @@ public class DriversController(ApplicationDbContext context) : ControllerBase
         return NoContent();
     }
 
-    private bool DriverExists(int id)
+    private bool DriverExists(int id) => _context.Drivers.Any(e => e.Id == id);
+
+    private static DriverDTO DriverToDTO(Driver driver) => new()
     {
-        return _context.Drivers.Any(e => e.Id == id);
-    }
+        Id = driver.Id,
+        Name = driver.Name,
+        LastTeam = driver.LastTeam,
+        Age = driver.Age,
+        WorldChampionshipTitles = driver.WorldChampionshipTitles
+    };
 }
