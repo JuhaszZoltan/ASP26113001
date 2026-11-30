@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ASP26113001.Models;
 using ASP26113001.Data;
 
-namespace ASP26113001.Controller;
+namespace ASP26113001.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
