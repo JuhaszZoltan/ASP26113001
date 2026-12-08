@@ -48,12 +48,22 @@ public class DriversController(ApplicationDbContext context) : ControllerBase
 
     // POST: api/driver
     [HttpPost]
-    public async Task<ActionResult<Driver>> CreateDriver(Driver driver)
+    public async Task<ActionResult<DriverDTO>> CreateDriver(CreateDriverDTO dto)
     {
+        var driver = new Driver
+        {
+            Name = dto.Name,
+            LastTeam = dto.LastTeam,
+            Age = dto.Age,
+            WorldChampionshipTitles = dto.WorldChampionshipTitles
+        };
+
+
+
         _context.Drivers.Add(driver);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(ReadDriver), new { id = driver.Id }, driver);
+        return CreatedAtAction(nameof(ReadDriver), new { id = driver.Id }, DriverToDTO(driver));
     }
 
     // DELETE: api/driver/{id}
@@ -73,7 +83,7 @@ public class DriversController(ApplicationDbContext context) : ControllerBase
 
     private static DriverDTO DriverToDTO(Driver driver) => new()
     {
-        Id = driver.Id,
+        DriverId = driver.Id,
         Name = driver.Name,
         LastTeam = driver.LastTeam,
         Age = driver.Age,
