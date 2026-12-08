@@ -1,0 +1,77 @@
+@ASP2026113001_HostAddress = https://localhost:7092
+@host = https://localhost:7092
+@id = 1
+@newId = 15
+
+### öszzes pilóta - várt: 200, time: 20ms, size: 1.2 kb
+
+GET {{host}}/api/drivers
+
+###  1 db pilóta (id == 1) - várt: 200 time: 32ms, size: 101B
+
+GET {{host}}/api/drivers/{{id}}
+
+### új pilóta a db-be - várt: 201 time: 290ms size: 100B
+
+POST {{host}}/api/drivers
+Content-Type: application/json
+
+{
+  "name": "Cserepes Virág",
+  "lastTeam": "Mercedes",
+  "age": 12,
+  "worldChampionshipTitles": 20
+}
+
+### módosítás, várt: 204
+
+PUT {{host}}/api/Drivers/{{newId}}
+Content-Type: application/json
+
+{
+  "driverId": {{newId}},
+  "name": "Cserepes Virág",
+  "lastTeam": "Ferrari",
+  "age": 12,
+  "worldChampionshipTitles": 12
+}
+
+### 1 db pilóta (id == newId) - várt: 200 time: 32ms, size: 101B
+
+GET {{host}}/api/drivers/{{newId}}
+
+### módosítás eltérő id-val várt: 400
+
+PUT {{host}}/api/Drivers/{{newId}}
+Content-Type: application/json
+
+{
+  "driverId": 1,
+  "name": "Cserepes Virág",
+  "lastTeam": "Ferrari",
+  "age": 12,
+  "worldChampionshipTitles": 12
+}
+
+### törlés várt: 204
+
+DELETE {{host}}/api/drivers/{{newId}}
+
+### törlés várt: 404
+
+DELETE {{host}}/api/drivers/{{newId}}
+
+###
+
+POST {{host}}/api/drivers
+Content-Type: application/json
+
+{
+  "driverid": 16,
+  "name": "Cserepes Virág",
+  "lastTeam": "Mercedes",
+  "age": 12,
+  "worldChampionshipTitles": 20
+}
+
+###
